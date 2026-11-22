@@ -9,8 +9,21 @@
   });
   document.addEventListener('keydown', event => {if(!event.defaultPrevented&&event.key==='Escape' && !document.querySelector('.oa-family-menu')?.open && !document.querySelector('[data-oa-family-toggle][aria-expanded="true"]') && toggle?.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
   menu?.addEventListener('click', event => {if(event.target.closest('a'))closeMenu();});
-  const updateCart=()=>document.querySelectorAll('[data-oa-cart-count]').forEach(el=>{el.textContent=String(window.WinigenCart?.itemCount()||0);});
-  window.addEventListener('winigen:ecommerce-ready',updateCart);window.addEventListener('winigen:cart-change',updateCart);updateCart();
+  // A count is known only after both the cart API and its validation catalog exist.
+  // Keep the pre-rendered placeholder hidden until the persisted cart can be read.
+  const updateCart = () => {
+    if (typeof window.WinigenCart?.itemCount !== 'function' ||
+        !Array.isArray(window.WINIGEN_ECOMMERCE_CATALOG?.products)) return;
+    const count = window.WinigenCart.itemCount();
+    document.querySelectorAll('[data-oa-cart-count]').forEach(el => {
+      el.textContent = String(count);
+      el.setAttribute('data-oa-cart-ready', '');
+    });
+  };
+  for (const event of ['winigen:ecommerce-ready', 'winigen:cart-change', 'pageshow']) {
+    window.addEventListener(event, updateCart);
+  }
+  updateCart();
   // Presentation only: the cart has already persisted and announced a successful addition.
   const cartMotion = typeof matchMedia === 'function'
     ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: true };
@@ -46,7 +59,7 @@
     if (!cartRect(icon) || typeof icon.animate !== 'function') return;
     const animation = icon.animate([
       { transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(42,102,217,0))' },
-      { transform: 'scale(1.1)', filter: 'drop-shadow(0 0 3px rgba(42,102,217,.24))', offset: .45 },
+      { transform: 'scale(1.1)', filter: 'drop-shadow(0 0 5px rgba(42,102,217,.46))', offset: .45 },
       { transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(42,102,217,0))' }
     ], { duration: 150, easing: 'ease-in-out' });
     cartArrival = animation;

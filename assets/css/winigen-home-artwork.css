@@ -1,0 +1,64 @@
+@media (min-width: 992px) {
+  .winigen-art-hero .oa-hero-copy {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Protect the copy while letting the lower-right foil opening emerge. */
+  .winigen-art-hero .oa-hero-copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -24px -36px;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 40% 52%, #f8faff 32%, #f8faffca 56%, transparent 80%);
+    mask-image: linear-gradient(180deg, black 52%, transparent 98%),
+                linear-gradient(90deg, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  /* A feathered 8% veil quiets only the artwork around the search field. */
+  .winigen-art-hero .oa-hero-copy > .oa-combobox::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 16px -40px -22px -24px;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 58%, rgb(248 250 255 / 8%) 36%, transparent 75%);
+  }
+
+  /* Keep the reference artwork registered to the centered hero composition. */
+  .winigen-art-hero .review-art {
+    width: min(100%, 1440px);
+    margin-inline: auto;
+  }
+
+  .winigen-art-hero .review-art :is(.pouch-body, .ribbon-light) {
+    width: min(75.36%, 1445.76px);
+    left: clamp(84px, 6%, 116px);
+  }
+
+  .winigen-art-hero .review-art .pouch-body {
+    opacity: .90;
+    filter: contrast(1.12) saturate(1.10);
+    /* Keep the folded envelope and layered opening inside the soft feather. */
+    mask-image: radial-gradient(ellipse 66% 49% at 76% 72%, black 58%, #000d 82%, transparent),
+                linear-gradient(180deg, transparent 26%, black 49%, black 92%, transparent),
+                linear-gradient(90deg, black 94%, transparent);
+  }
+  .winigen-art-hero .ribbon-light .liquid-detail { opacity: .46; }
+}
+
+
+@media (min-width: 1101px) {
+  .winigen-art-hero .oa-hero-visual > .oa-visual-card {
+    width: 93%;
+    justify-self: start;
+  }
+
+  .winigen-art-hero .oa-hero-visual > .oa-visual-main {
+    width: 92%;
+    top: -100px;
+    justify-self: end;
+  }
+}

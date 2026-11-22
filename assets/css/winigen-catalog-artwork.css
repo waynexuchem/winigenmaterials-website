@@ -1,0 +1,99 @@
+.catalog-artwork {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.catalog-artwork > .ambient-art {
+  --motif-inset: 10vw;
+  --motif-opacity: .34;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 750ms linear;
+}
+
+.catalog-artwork > .is-current {
+  opacity: 1;
+}
+
+@media (min-width: 992px) {
+  /* Frame the molecular clusters above the cards, with the left edge feathered. */
+  .catalog-artwork > .ambient-art .ambient-surface {
+    top: 40%;
+    mask-image: linear-gradient(90deg, transparent, black 24%, black 97%, transparent),
+                linear-gradient(180deg, transparent, black 12%, black 86%, transparent);
+  }
+
+  .catalog-artwork > .ambient-art.materials {
+    --motif-inset: 12vw;
+    --motif-opacity: .36;
+  }
+
+  .catalog-artwork > .ambient-art.materials.catalog-in-view .ambient-surface {
+    opacity: .29;
+  }
+}
+
+@media (min-width: 992px) {
+  /* Keep the active family at the same atmospheric scale as the overview. */
+  .catalog-artwork > .ambient-art:not(.materials) .ambient-surface {
+    width: var(--family-width, 60vw);
+    max-width: 1220px;
+    left: auto;
+    right: var(--family-right, -6vw);
+    top: var(--family-top, 51%);
+  }
+}
+
+@media (max-width: 991px) {
+  .catalog-artwork { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-artwork > .ambient-art { transition: none; }
+}
+
+@media (min-width: 992px) {
+  /* Each structure keeps its own scale and center, clear of the viewport edge. */
+  .catalog-artwork > .ambient-art.materials .ambient-surface {
+    width: min(57vw, 978px);
+    right: 0;
+    top: 44%;
+  }
+  .catalog-artwork > .ambient-art.lithium .ambient-surface {
+    width: min(45vw, 864px);
+    right: -1vw;
+    top: 44%;
+    mask-image: linear-gradient(90deg, transparent, black 15%, black 97%, transparent),
+                linear-gradient(180deg, transparent, black 8%, black 88%, transparent);
+  }
+  .catalog-artwork > .ambient-art.solvents .ambient-surface {
+    width: min(40vw, 768px);
+    right: 1vw;
+    top: 46%;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 98%, transparent),
+                linear-gradient(180deg, transparent, black 5%, black 90%, transparent);
+  }
+  .catalog-artwork > .ambient-art.additives .ambient-surface {
+    width: min(42vw, 806px); right: 0; top: 49%;
+  }
+  .catalog-artwork > .ambient-art.sodium .ambient-surface {
+    width: min(40vw, 768px); right: 1vw; top: 52%;
+  }
+  .catalog-artwork > .ambient-art.solid .ambient-surface {
+    width: min(44vw, 845px); right: -.5vw; top: 54%;
+  }
+  .catalog-artwork > .ambient-art.mxene .ambient-surface {
+    width: min(50vw, 960px); right: -2vw; top: 39.5%;
+  }
+  .catalog-artwork > .ambient-art.custom .ambient-surface {
+    width: min(42vw, 806px); right: 1vw; top: 52%;
+  }
+  .catalog-artwork > .ambient-art.active .ambient-surface {
+    width: min(43vw, 826px); right: 0; top: 51%;
+  }
+  .catalog-artwork > .ambient-art.coatings .ambient-surface {
+    width: min(39vw, 749px); right: 2vw; top: 55%;
+  }
+}

@@ -1,3 +1,4 @@
+import {approvedArtworkAssets} from './approved-artwork-authority.mjs';
 import {historicalSnapshot} from './helpers/historical-fixtures.mjs';
 import {publicCopy} from '../design/option-a/public-copy.mjs';
 import {policyPublicAssets,policyRemovedAssets} from './performance-policy-authority.mjs';
@@ -52,6 +53,6 @@ test('all MXene figure pixels and grade mapping remain frozen while full-resolut
    const src=figure.match(/<img\b[^>]*src="([^"]+)"/)[1],path=new URL(src,'https://www.winigenmaterials.com'+p.url).pathname.slice(1),info=characterizationRecords[path];assert.ok(info,path);const native=JSON.parse(info.nativeDimensions);const expected=escapeHTML(scientificCaption(p,path,info));const plainFormula=s=>s.replace(/<span class="oa-chemical-token">|<\/span>|<\/?sub>|<\/?sup>/g,'').replace(/[₀-₉ₓ]/g,c=>'0123456789x'['₀₁₂₃₄₅₆₇₈₉ₓ'.indexOf(c)]);assert.equal(plainFormula(figure.match(/<figcaption>([\s\S]*?)<\/figcaption>/)[1]),plainFormula(expected),path);}}
 });
 test('manifest additions are exact and formula tokens preserve text and grade codes idempotently',async()=>{
- const prior=old('cloudflare-site/public-assets.txt').trim().split('\n'),now=(await read('cloudflare-site/public-assets.txt')).trim().split('\n');assert.deepEqual(now.filter(p=>!prior.includes(p)),[...approvedAssets,'assets/css/option-a-site.css','assets/css/option-a-knowledge.css','assets/css/option-a-2e.css','assets/js/featured-session.js',checkpoint2cCrop,...checkpoint2e1Assets,...checkpoint2fAssets,...checkpoint2f1Assets,...policyPublicAssets].sort());assert.deepEqual(prior.filter(p=>!now.includes(p)),[...(await checkpoint2cExcludedAssets()),...policyRemovedAssets].sort());
+ const prior=old('cloudflare-site/public-assets.txt').trim().split('\n'),now=(await read('cloudflare-site/public-assets.txt')).trim().split('\n');assert.deepEqual(now.filter(p=>!prior.includes(p)),[...approvedAssets,'assets/css/option-a-site.css','assets/css/option-a-knowledge.css','assets/css/option-a-2e.css','assets/js/featured-session.js',checkpoint2cCrop,...checkpoint2e1Assets,...checkpoint2fAssets,...checkpoint2f1Assets,...policyPublicAssets,...approvedArtworkAssets].sort());assert.deepEqual(prior.filter(p=>!now.includes(p)),[...(await checkpoint2cExcludedAssets()),...policyRemovedAssets].sort());
  const s='LiPF<sub>6</sub> Ti<sub>3</sub>C<sub>2</sub>T<sub>x</sub> NMC811 Grade A';const t=keepChemicalTokens(s);assert.equal(t.replace(/<span class="oa-chemical-token">|<\/span>/g,''),s);assert.equal(keepChemicalTokens(t),t);assert.ok(t.includes('NMC811 Grade A'));
 });

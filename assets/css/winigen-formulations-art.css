@@ -1,0 +1,29 @@
+/* Decorative background for the formulations landing page only. */
+@media (min-width: 992px) {
+  main.oa-electrolyte-performance.extended-proof { background: #f7faff; }
+
+  .ambient-art.formulations-solvation {
+    --surface-mask: url("/assets/images/ambient-art/figure-5.webp?v=ee1d8e87640d");
+    --art-ratio: 1672 / 941;
+  }
+
+  .ambient-art.formulations-solvation .ambient-surface {
+    width: 66vw;
+    right: -4vw;
+    top: 49%;
+    opacity: .40;
+    mask-image: linear-gradient(90deg, transparent, #000 41%),
+                linear-gradient(180deg, transparent 2%, #000 29%, #000 70%, transparent 98%);
+  }
+
+  .formulations-solvation .ambient-reflections {
+    mask: radial-gradient(ellipse at 67% 50%, #000 8%, transparent 59%);
+  }
+
+  .oa-electrolyte-performance.extended-proof :is(
+    .oa-refined-intro, .oa-capabilities, .oa-representative-performance, .oa-development, .oa-shared-catalog
+  ) {
+    /* Soft perimeter keeps the fixed motif visible beside the reading surface. */
+    background: linear-gradient(90deg, #f7faff 0%, #f7faff 77%, #f7faffea 91%, #f7faff00);
+  }
+}

@@ -1,3 +1,4 @@
+import {renderArtworkPage} from './build-artwork.mjs';
 import {refineUxPage} from './ux-review.mjs';
 import {refinePublicCopy} from './public-copy.mjs';
 // Presentation-only finishing boundary. Private payments and scientific/commercial authorities are excluded.
@@ -72,7 +73,7 @@ export async function refinePage(path,source){
  source=source.replace(/\s*<script[^>]*src="[^"]*assets\/js\/option-a-2f\.js[^>]*><\/script>/g,'').replace('</body>','<script src="/assets/js/option-a-2f.js" defer></script></body>');
  const after=[...source.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]);
  if(JSON.stringify(schema)!==JSON.stringify(after))throw Error('2F attempted structured-data change: '+path);
- return fingerprintHtmlAssets(refineUxPage(path,refineVisualPage(path,refineCorrections(path,source)),{product,documents:path==='quality.html'?documentInventory():[]}),root,path);
+ return renderArtworkPage(path,fingerprintHtmlAssets(refineUxPage(path,refineVisualPage(path,refineCorrections(path,source)),{product,documents:path==='quality.html'?documentInventory():[]}),root,path));
 }
 export async function buildRefinement({check=false}={}){
  const manifest=(await read('cloudflare-site/public-assets.txt')).trim().split('\n');const changes=[];

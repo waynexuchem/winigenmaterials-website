@@ -1,3 +1,4 @@
+import {approvedArtworkAssets} from './approved-artwork-authority.mjs';
 import {historicalSnapshot} from './helpers/historical-fixtures.mjs';
 import {preexistingPrivatePublicAssets} from './final-content-authority.mjs';
 import {policyPublicAssets,policyRemovedAssets} from './performance-policy-authority.mjs';
@@ -52,7 +53,7 @@ test('category uses all nine canonical lithium salts and canonical commercial el
 test('new public assets are explicitly manifest-listed without recursive publication',async()=>{
  const manifest=(await read('cloudflare-site/public-assets.txt')).split(/\r?\n/);
  for(const p of ['assets/css/option-a.css','assets/js/option-a.js','assets/js/option-a-search.js']){assert.equal(manifest.filter(x=>x===p).length,1);assert.ok((await read(p)).length>0);}
- assert.equal(manifest.length-1,846+preexistingPrivatePublicAssets.length+4+1+policyPublicAssets.length+approvedAssets.length+checkpoint2e1Assets.length+checkpoint2fAssets.length+checkpoint2f1Assets.length-(await checkpoint2cExcludedAssets()).length-policyRemovedAssets.length);for(const p of approvedAssets)assert.equal(manifest.filter(x=>x===p).length,1,p);
+ assert.equal(manifest.length-1,846+preexistingPrivatePublicAssets.length+4+1+policyPublicAssets.length+approvedAssets.length+checkpoint2e1Assets.length+checkpoint2fAssets.length+checkpoint2f1Assets.length-(await checkpoint2cExcludedAssets()).length-policyRemovedAssets.length+approvedArtworkAssets.length);for(const p of approvedAssets)assert.equal(manifest.filter(x=>x===p).length,1,p);
 });
 
 test('image sitemap preserves canonical URL population and every out-of-scope entry',async()=>{

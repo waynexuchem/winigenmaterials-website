@@ -1,0 +1,314 @@
+.extended-proof { position: relative; isolation: isolate; }
+.ambient-art {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-surface {
+  position: absolute;
+  display: block;
+  width: min(59vw, 1060px);
+  height: auto;
+  max-width: none;
+  right: calc(-14vw + var(--motif-inset, 0vw));
+  top: 51%;
+  translate: 0 -50%;
+  opacity: var(--motif-opacity, .24);
+  mask-image: linear-gradient(90deg, transparent, #0008 24%, black 48%),
+              linear-gradient(180deg, transparent, black 16%, black 85%, transparent);
+  mask-composite: intersect;
+}
+.ambient-art.materials .ambient-surface {
+  width: min(67vw, 1150px);
+  right: calc(-17vw + var(--motif-inset, 0vw));
+  opacity: var(--motif-opacity, .24);
+}
+.ambient-art.materials.catalog-in-view .ambient-surface { opacity: .11; }
+.ambient-art.materials .ambient-surface { transition: opacity 450ms ease; }
+/* Keep the detail content on an opaque surface while leaving the perimeter open. */
+.oa-product-detail.extended-proof .product-detail-layout {
+  background: #f6f8fc;
+  border-radius: 16px;
+}
+.oa-product-detail.extended-proof .product-detail-commerce-content,
+.oa-product-detail.extended-proof .oa-detail-identity { background: #f6f8fc; }
+.oa-pilot-category.extended-proof .oa-shared-catalog :is(.product-card, .oa-product-card) {
+  background-color: #fff;
+}
+
+.ambient-surface { aspect-ratio: var(--art-ratio, 1); background: var(--surface-mask) center / contain no-repeat; }
+.ambient-reflections {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  mask: var(--surface-mask) center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+}
+.ambient-reflections::before, .ambient-reflections::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+.ambient-reflections::before {
+  background-image:
+    radial-gradient(ellipse, #7cabff88, #568de82a 42%, transparent 72%),
+    radial-gradient(ellipse, #edf8ffd0, #c4e3ff52 38%, transparent 72%);
+  background-size: 24% 19%, 14% 10%;
+  background-position: 62% 39%, 72% 60%;
+}
+.ambient-reflections::after {
+  background-image: radial-gradient(ellipse, #ffdaa695, #f4c47928 40%, transparent 73%);
+  background-size: 9% 7%;
+  background-position: 77% 54%;
+  opacity: 0;
+}
+/* The original compositional feather applies to the entire artwork group. */
+.glossy-art .ambient-reflections {
+  inset: 8% 2% 9% 33%;
+  mask: radial-gradient(ellipse at 64% 52%, #000 15%, transparent 70%);
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .ambient-surface { animation: winigen-ambient 24s linear infinite; }
+  .ambient-reflections { visibility: visible; }
+  .ambient-reflections::before { animation: winigen-refraction 27s ease-in-out infinite; }
+  .ambient-reflections::after { animation: winigen-warm-reflection 48s ease-in-out infinite; }
+}
+
+@keyframes winigen-ambient {
+  0.0000% { transform: translate(0.00px,-0.00px); }
+  4.1667% { transform: translate(0.37px,-1.81px); }
+  8.3333% { transform: translate(0.18px,-3.50px); }
+  12.5000% { transform: translate(-0.58px,-4.95px); }
+  16.6667% { transform: translate(-1.83px,-6.06px); }
+  20.8333% { transform: translate(-3.51px,-6.76px); }
+  25.0000% { transform: translate(-5.50px,-7.00px); }
+  29.1667% { transform: translate(-7.66px,-6.76px); }
+  33.3333% { transform: translate(-9.83px,-6.06px); }
+  37.5000% { transform: translate(-11.89px,-4.95px); }
+  41.6667% { transform: translate(-13.68px,-3.50px); }
+  45.8333% { transform: translate(-15.08px,-1.81px); }
+  50.0000% { transform: translate(-16.00px,-0.00px); }
+  54.1667% { transform: translate(-16.37px,1.81px); }
+  58.3333% { transform: translate(-16.18px,3.50px); }
+  62.5000% { transform: translate(-15.42px,4.95px); }
+  66.6667% { transform: translate(-14.17px,6.06px); }
+  70.8333% { transform: translate(-12.49px,6.76px); }
+  75.0000% { transform: translate(-10.50px,7.00px); }
+  79.1667% { transform: translate(-8.34px,6.76px); }
+  83.3333% { transform: translate(-6.17px,6.06px); }
+  87.5000% { transform: translate(-4.11px,4.95px); }
+  91.6667% { transform: translate(-2.32px,3.50px); }
+  95.8333% { transform: translate(-0.92px,1.81px); }
+  100.0000% { transform: translate(-0.00px,0.00px); }
+}
+@keyframes winigen-refraction {
+  0%,100% { background-position: 62% 39%, 72% 60%; }
+  29% { background-position: 69% 43%, 80% 54%; }
+  65% { background-position: 77% 34%, 74% 47%; }
+}
+@keyframes winigen-warm-reflection {
+  0%,64%,94%,100% { opacity: 0; }
+  78% { opacity: .64; background-position: 81% 48%; }
+}
+@media (max-width: 991px) { .ambient-art, .review-art { display: none; } }
+@media (992px <= width < 1100px) {
+  .ambient-art .ambient-surface { width: 52vw; right: -10vw; opacity: .22; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-surface, .ambient-reflections::before, .ambient-reflections::after { animation: none !important; }
+  .ambient-reflections { visibility: hidden !important; }
+  .ambient-art.materials .ambient-surface { transition: none; }
+}
+
+@media (min-width: 992px) {
+  .ambient-art.materials { --surface-mask: url("/assets/images/ambient-art/materials.webp?v=ec2bc87c7575"); --art-ratio: 1672 / 941; }
+  .ambient-art.lithium { --surface-mask: url("/assets/images/ambient-art/lithium.webp?v=fa35e9075341"); --art-ratio: 1568 / 1003; }
+  .ambient-art.solvents { --surface-mask: url("/assets/images/ambient-art/solvents.webp?v=90c56625c961"); --art-ratio: 1; }
+  .ambient-art.additives { --surface-mask: url("/assets/images/ambient-art/additives.webp?v=48c5baf65e40"); --art-ratio: 1; }
+  .ambient-art.sodium { --surface-mask: url("/assets/images/ambient-art/sodium.webp?v=b2cc2c0db235"); --art-ratio: 1; }
+  .ambient-art.solid { --surface-mask: url("/assets/images/ambient-art/solid.webp?v=1f835d1a0db7"); --art-ratio: 1; }
+  .ambient-art.mxene { --surface-mask: url("/assets/images/ambient-art/mxene.webp?v=631a5cb525ef"); --art-ratio: 1672 / 941; }
+  .ambient-art.custom { --surface-mask: url("/assets/images/ambient-art/custom.webp?v=ce582b30a9d9"); --art-ratio: 1; }
+  .ambient-art.active { --surface-mask: url("/assets/images/ambient-art/active.webp?v=a12e30df0644"); --art-ratio: 1; }
+  .ambient-art.coatings { --surface-mask: url("/assets/images/ambient-art/coatings.webp?v=d8e0a2e18fc1"); --art-ratio: 1; }
+}
+.winigen-art-hero { position: relative; isolation: isolate; }
+
+.review-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.review-art .pouch-body,
+.review-art .ribbon-light {
+  position: absolute;
+  display: block;
+  width: min(78.5%, 1506px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  left: clamp(88px, 7vw, 130px);
+  bottom: calc(5% + 11px);
+  mask-image: linear-gradient(90deg, transparent 16%, black 49%, black 94%, transparent),
+              linear-gradient(180deg, transparent, black 22%, black 88%, transparent);
+  mask-composite: intersect;
+}
+.review-art .pouch-body {
+  opacity: .51;
+  filter: contrast(1.045) saturate(1.06);
+}
+.ribbon-light .liquid-detail { opacity: .40; }
+.ribbon-motion { opacity: 0; }
+
+.ribbon-motion .glint { animation: caustic-flow 6.5s linear infinite; }
+.ribbon-motion .echo { animation-duration: 8s; animation-delay: -3s; }
+.ribbon-motion .edge-light { animation: opening-light 6.5s ease-in-out infinite; }
+@keyframes caustic-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes opening-light { 0%, 100% { opacity: .12; } 50% { opacity: .7; } }
+
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .ribbon-motion { opacity: .84; }
+}
+@media (width < 1100px), (prefers-reduced-motion: reduce) {
+  .ribbon-motion > * { animation: none; }
+}
+html.winigen-art-hidden :is(.ambient-surface, .ribbon-motion > *) {
+  animation-play-state: paused;
+}
+html.winigen-art-hidden .ambient-reflections::before,
+html.winigen-art-hidden .ambient-reflections::after {
+  animation-play-state: paused;
+}
+
+@media (min-width: 992px) {
+  .review-art .pouch-body { background: url("/assets/images/ambient-art/pouch-v2.webp?v=78afc337fafc") center / contain no-repeat; }
+}
+
+.ambient-art:is(.solvents, .additives, .sodium, .solid, .custom, .active, .coatings) .ambient-surface {
+  width: min(59vw, 705px);
+  right: calc(-9vw + var(--motif-inset, 0vw));
+}
+@media (min-width: 992px) {
+ body.option-a .figure-proof-hero {position:relative;isolation:isolate;overflow:clip;background:#f7faff;min-height:clamp(340px,28vw,480px);display:grid;align-items:center}
+ body.option-a .figure-proof-hero > .container {width:min(calc(100% - 3rem),1280px);max-width:none;margin-inline:auto}
+ body.option-a main .figure-proof-hero > .container > :is(h1,p,p:last-child) {max-width:min(540px,42vw)}
+ .figure-proof-art {position:absolute;z-index:-1;pointer-events:none;right:-4vw;top:50%;translate:0 -50%;width:65vw;aspect-ratio:1672/941;
+ background:var(--art) center/contain no-repeat;opacity:.72;
+ mask-image:linear-gradient(90deg,transparent 5%,black 39%),linear-gradient(0deg,transparent 1%,black 23%,black 82%,transparent 100%);mask-composite:intersect}
+ .figure-proof-art.fig-2 {--art:url("/assets/images/ambient-art/figure-2-knowledge.webp?v=b76d913c0271");right:-3vw;top:53%;width:66vw;--light-x:70%;--light-y:76%}
+ .figure-proof-art.fig-4 {--art:url("/assets/images/ambient-art/figure-4.webp?v=7d34b5ffb37b");right:0;top:49%;width:66vw;opacity:.69;--light-x:62%;--light-y:51%}
+}
+@media (max-width:991px) {.figure-proof-art {display:none}}
+@media (min-width:992px) and (prefers-reduced-motion:no-preference) {
+ .figure-proof-art.fig-2 span {position:absolute;left:var(--light-x);top:var(--light-y);width:14%;height:11%;background:radial-gradient(ellipse,#d7efff46,transparent 69%);mix-blend-mode:screen;animation:reflection 27s ease-in-out infinite}
+ @keyframes reflection {50% {transform:translate(20px,-5px)}}
+}
+
+@media (min-width: 992px) {
+  body.option-a .oa-knowledge-hub > .figure-proof-hero.fig-2 {
+    background: #f7faff;
+    min-height: clamp(330px, 27vw, 440px);
+  }
+  .figure-proof-art { z-index: 0; }
+  .figure-proof-hero > .container { position: relative; z-index: 1; }
+  .figure-proof-art.fig-2 { width: min(64vw, 950px); opacity: .73; }
+  .figure-proof-hero.fig-2 .knowledge-intro {
+    background: linear-gradient(90deg, #f7faff 15%, #f7faffed 34%, transparent 64%);
+  }
+  .review-art { z-index: 0; }
+  .winigen-art-hero > :not(.review-art) { position: relative; z-index: 1; }
+}
+
+@media (min-width: 992px) {
+  body.option-a .oa-knowledge-hub > .figure-proof-hero.fig-2 { background: white; }
+  .figure-proof-art.fig-2 {
+    right: 0;
+    mask-image: linear-gradient(90deg, transparent 19%, black 48%, black 86%, transparent 98%),
+                linear-gradient(0deg, transparent 11%, black 32%, black 69%, transparent 93%);
+  }
+  .figure-proof-hero.fig-2 .knowledge-intro {
+    background: linear-gradient(90deg, #fff 17%, #fffffff7 38%, #ffffff65 55%, transparent 67%);
+  }
+}
+
+html.winigen-art-hidden .figure-proof-art span { animation-play-state: paused; }
+
+.oa-knowledge-hub > .figure-proof-hero.fig-2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  order: -1;
+  margin: 0;
+  background: #fff;
+  color: #14213d;
+}
+
+body.option-a .oa-knowledge-hub > .figure-proof-hero .knowledge-intro {
+  width: 100%;
+  padding-inline: clamp(0px, 2vw, 28px);
+  text-align: left;
+}
+
+body.option-a .oa-knowledge-hub > .figure-proof-hero .knowledge-intro > h1 {
+  color: var(--navy, #14213d);
+}
+
+body.option-a .oa-knowledge-hub > .figure-proof-hero .knowledge-intro > h1 > span {
+  display: block;
+  color: var(--blue, #2a66d9);
+}
+
+body.option-a .oa-knowledge-hub > .figure-proof-hero .knowledge-intro > p {
+  max-width: 50ch;
+  color: #52647b;
+}
+
+@media (min-width: 901px) {
+  body.option-a .oa-knowledge-hub[data-oa-editorial] { row-gap: 0; }
+  body.option-a .oa-knowledge-hub > :is(.oa-knowledge-content, .oa-topic-sidebar) { grid-row: 2; }
+  body.option-a .oa-knowledge-hub > .oa-topic-sidebar { padding-top: 1rem; }
+}
+
+@media (min-width: 1100px) {
+  .oa-product-detail > .ambient-art { --motif-inset: 6vw; --motif-opacity: .27; }
+  .oa-product-detail > .ambient-art:is(.lithium, .solid) { --motif-inset: 5vw; }
+  .oa-product-detail > .ambient-art:is(.mxene, .active) { --motif-inset: 8vw; }
+  .oa-product-detail > .ambient-art:is(.custom, .coatings) { --motif-inset: 7vw; }
+}
+
+/* Family framing follows the visible shape of each approved artwork. */
+@media (min-width: 992px) {
+  .ambient-art.lithium { --family-width: 63vw; --family-right: -7vw; --family-top: 49%; }
+  .ambient-art.solvents { --family-width: 56vw; --family-right: -3vw; --family-top: 52%; }
+  .ambient-art.additives { --family-width: 59vw; --family-right: -5vw; --family-top: 48%; }
+  .ambient-art.sodium { --family-width: 57vw; --family-right: -4vw; --family-top: 51%; }
+  .ambient-art.solid { --family-width: 61vw; --family-right: -6vw; --family-top: 53%; }
+  .ambient-art.mxene { --family-width: 65vw; --family-right: -8vw; --family-top: 50%; }
+  .ambient-art.custom { --family-width: 58vw; --family-right: -4vw; --family-top: 50%; }
+  .ambient-art.active { --family-width: 60vw; --family-right: -6vw; --family-top: 49%; }
+  .ambient-art.coatings { --family-width: 55vw; --family-right: -3vw; --family-top: 53%; }
+  .oa-product-detail > .ambient-art .ambient-surface,
+  .oa-pilot-category > .ambient-art .ambient-surface {
+    width: var(--family-width, 60vw);
+    max-width: 1220px;
+    right: var(--family-right, -6vw);
+    top: var(--family-top, 51%);
+    opacity: .29;
+  }
+  /* These tall/layered detail motifs need more breathing room at the perimeter. */
+  .oa-product-detail > .ambient-art.solid .ambient-surface {
+    width: min(48vw, 922px);
+    right: -1vw;
+    top: 56%;
+  }
+  .oa-product-detail > .ambient-art.mxene .ambient-surface {
+    width: min(50vw, 960px);
+    right: -1vw;
+    top: 52%;
+  }
+}

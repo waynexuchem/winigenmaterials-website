@@ -1,3 +1,4 @@
+import {buildArtwork} from './build-artwork.mjs';
 // Local deterministic finishing boundary; never installs, deploys or contacts production.
 import {buildPolicies} from './performance-policy.mjs';
 import {buildSeoIntegrity} from './build-2g.mjs';
@@ -17,4 +18,5 @@ execFileSync(process.execPath,['scripts/sync-static-asset-versions.mjs'],{cwd:ro
 await buildRefinement();
 await buildImageDiscovery({siteRoot:root,scope:'all'});
 await buildSeoIntegrity();
+await buildArtwork();
 console.log('Finished Option A catalog, Knowledge pilots, public fingerprints and image discovery.');

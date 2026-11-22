@@ -1,0 +1,16 @@
+<div class="review-art" aria-hidden="true"><span class="pouch-body"></span><svg class="ribbon-light" viewBox="0 0 1672 941" aria-hidden="true">
+<defs>
+  <filter id="diffuse" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="caustic" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <path id="contour" pathLength="100" d="M318 848 C457 895 637 867 797 830 C989 782 1108 800 1264 800 C1398 797 1502 786 1558 752 C1615 717 1569 701 1505 683"/>
+  <path id="lower-contour" pathLength="100" d="M542 868 C730 864 845 824 1015 817 C1232 805 1439 824 1539 775"/>
+  <mask id="liquid-band"><use href="#contour" fill="none" stroke="white" stroke-width="45" filter="url(#diffuse)"/></mask>
+  <radialGradient id="edge-reflection"><stop stop-color="#d4e9ff" stop-opacity=".7"/><stop offset="1" stop-color="#d4e9ff" stop-opacity="0"/></radialGradient>
+</defs>
+<image class="liquid-detail" width="1672" height="941" href="/assets/images/ambient-art/pouch-v2.webp?v=78afc337fafc" mask="url(#liquid-band)"/>
+<g class="ribbon-motion" fill="none" stroke-linecap="round">
+  <use class="glint" href="#contour" stroke="#e5f6ff" stroke-width="7" stroke-dasharray="10 90" filter="url(#caustic)"/>
+  <use class="glint echo" href="#lower-contour" stroke="#fff2d8" stroke-width="4" stroke-dasharray="16 84" filter="url(#caustic)"/>
+  <ellipse class="edge-light" cx="976" cy="707" rx="74" ry="14" fill="url(#edge-reflection)"/>
+</g>
+</svg></div>
