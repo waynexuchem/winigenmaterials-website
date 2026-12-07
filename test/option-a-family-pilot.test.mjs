@@ -1,3 +1,4 @@
+import {approvedLogisticsAssets,assertLogisticsBoundary} from './electrolyte-logistics-authority.mjs';
 import {approvedArtworkAssets} from './approved-artwork-authority.mjs';
 import {historicalSnapshot} from './helpers/historical-fixtures.mjs';
 import {publicCopy} from '../design/option-a/public-copy.mjs';
@@ -86,5 +87,7 @@ test('pilot and accepted generation are byte-idempotent, and balanced extraction
 });
 test('canonical commerce, search index, Merchant, scientific images and documents remain unchanged',async()=>{
  for(const p of ['catalog/products.source.json','ecommerce/catalog.source.json','ecommerce/approved-pricing.source.json','feeds/google-merchant.xml','assets/js/ecommerce-catalog.js','assets/js/ecommerce-product-page.js','assets/js/cart.js','stripe-worker/src/catalog.js'])assert.equal(await read(p),old(p),p);
- const manifest=(await read('cloudflare-site/public-assets.txt')).trim().split(/\r?\n/),prior=old('cloudflare-site/public-assets.txt').trim().split(/\r?\n/);assert.deepEqual(manifest.filter(p=>!prior.includes(p)),['assets/css/option-a-families.css','assets/css/option-a-site.css','assets/css/option-a-knowledge.css','assets/css/option-a-2e.css','assets/js/featured-session.js',checkpoint2cCrop,...approvedAssets,...checkpoint2e1Assets,...checkpoint2fAssets,...checkpoint2f1Assets,...policyPublicAssets,...approvedArtworkAssets].sort());assert.deepEqual(prior.filter(p=>!manifest.includes(p)),[...(await checkpoint2cExcludedAssets()),...policyRemovedAssets].sort());
+ const manifest=(await read('cloudflare-site/public-assets.txt')).trim().split(/\r?\n/),prior=old('cloudflare-site/public-assets.txt').trim().split(/\r?\n/);assert.deepEqual(manifest.filter(p=>!prior.includes(p)),['assets/css/option-a-families.css','assets/css/option-a-site.css','assets/css/option-a-knowledge.css','assets/css/option-a-2e.css','assets/js/featured-session.js',checkpoint2cCrop,...approvedAssets,...checkpoint2e1Assets,...checkpoint2fAssets,...checkpoint2f1Assets,...policyPublicAssets,...approvedArtworkAssets,...approvedLogisticsAssets].sort());assert.deepEqual(prior.filter(p=>!manifest.includes(p)),[...(await checkpoint2cExcludedAssets()),...policyRemovedAssets].sort());
 });
+
+test('logistics extends the frozen production boundary by exactly seven hash-verified assets',async()=>{const {readFileSync}=await import('node:fs');const manifest=readFileSync(new URL('../cloudflare-site/public-assets.txt',import.meta.url),'utf8').trim().split('\n');assertLogisticsBoundary(manifest);});

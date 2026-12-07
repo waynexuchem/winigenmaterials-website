@@ -1,3 +1,4 @@
+import {approvedLogisticsAssets,assertLogisticsBoundary} from './electrolyte-logistics-authority.mjs';
 import {approvedArtworkAssets} from './approved-artwork-authority.mjs';
 import {historicalSnapshot} from './helpers/historical-fixtures.mjs';
 import {preexistingPrivatePublicAssets} from './final-content-authority.mjs';
@@ -53,7 +54,7 @@ test('category uses all nine canonical lithium salts and canonical commercial el
 test('new public assets are explicitly manifest-listed without recursive publication',async()=>{
  const manifest=(await read('cloudflare-site/public-assets.txt')).split(/\r?\n/);
  for(const p of ['assets/css/option-a.css','assets/js/option-a.js','assets/js/option-a-search.js']){assert.equal(manifest.filter(x=>x===p).length,1);assert.ok((await read(p)).length>0);}
- assert.equal(manifest.length-1,846+preexistingPrivatePublicAssets.length+4+1+policyPublicAssets.length+approvedAssets.length+checkpoint2e1Assets.length+checkpoint2fAssets.length+checkpoint2f1Assets.length-(await checkpoint2cExcludedAssets()).length-policyRemovedAssets.length+approvedArtworkAssets.length);for(const p of approvedAssets)assert.equal(manifest.filter(x=>x===p).length,1,p);
+ assert.equal(manifest.length-1,846+preexistingPrivatePublicAssets.length+4+1+policyPublicAssets.length+approvedAssets.length+checkpoint2e1Assets.length+checkpoint2fAssets.length+checkpoint2f1Assets.length-(await checkpoint2cExcludedAssets()).length-policyRemovedAssets.length+approvedArtworkAssets.length+approvedLogisticsAssets.length);for(const p of approvedAssets)assert.equal(manifest.filter(x=>x===p).length,1,p);
 });
 
 test('image sitemap preserves canonical URL population and every out-of-scope entry',async()=>{
@@ -87,3 +88,5 @@ test('mobile identity precedes the scientific figure, and card inquiry is a sepa
  const electrolyte=await read(pages[1]);assert.match(electrolyte,/href="#material-1m-lipf6-ec-emc-3-7-1-vc-electrolyte"/);assert.match(electrolyte,/Discuss custom formulation requirements/);
  const css=await read('assets/css/option-a.css');assert.match(css,/\.related-link-list a \{[^}]*min-height: 44px/);
 });
+
+test('logistics extends the frozen production boundary by exactly seven hash-verified assets',async()=>{const {readFileSync}=await import('node:fs');const manifest=readFileSync(new URL('../cloudflare-site/public-assets.txt',import.meta.url),'utf8').trim().split('\n');assertLogisticsBoundary(manifest);});
